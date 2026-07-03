@@ -160,11 +160,12 @@ console.assert(report.ok && report.divergedAt === -1);</code></pre>
       <tr><td><code>core/</code></td><td>Rng · Clock · EventBus · World · state hash</td><td><strong>the kernel</strong> (headless, pure)</td></tr>
       <tr><td><code>scene/</code></td><td>Node, Node2D, Sprite, Text, Camera2D, Timer, AnimationPlayer</td><td><strong>the state</strong></td></tr>
       <tr><td><code>input/</code></td><td>action map · per-step sampling · record / replay</td><td>deterministic</td></tr>
+      <tr><td><code>physics/</code> <code>procgen/</code> <code>logic/</code> <code>net/</code> <code>persist/</code></td><td>rigid-body + kinematic AABB · seeded generators · FSM / graph search · lockstep + rollback netplay · save/load</td><td>deterministic</td></tr>
       <tr><td><code>verify/</code></td><td>probes · replay · assertDeterministic · solver</td><td>the AI-first harness</td></tr>
       <tr><td><code>render/</code></td><td>display list → SVG | Canvas2D | Headless renderer</td><td>observer</td></tr>
       <tr><td><code>ui/</code> <code>audio/</code> <code>app/</code></td><td>DOM overlays · Web Audio bus · runBrowser / runHeadless</td><td>observer shell</td></tr>
     </table>
-    <p><code>core + scene + input</code> run in Node and are deterministic;
+    <p><code>core + scene + input + physics + procgen + logic + net + persist</code> run in Node and are deterministic;
     <code>render + audio + ui + app</code> are the browser-only observer shell. The engine
     borrows Godot's authoring model — nodes, signals, scenes, input actions, tweens — but
     keeps every part text, typed, greppable, and headlessly verifiable.</p>
@@ -181,7 +182,7 @@ console.assert(report.ok && report.divergedAt === -1);</code></pre>
       <li><a href="https://github.com/hellojanpacan/hayao-js/blob/main/docs/CONVENTIONS.md">Conventions</a> — how games are structured; definition of done.</li>
       <li><a href="https://github.com/hellojanpacan/hayao-js/blob/main/docs/VERIFICATION.md">Verification</a> — how to prove a game correct.</li>
       <li><a href="https://github.com/hellojanpacan/hayao-js/blob/main/docs/ENGINE.md">Why a custom engine</a> — and when <em>not</em> to use one.</li>
-      <li><a href="https://hayao.dev/">hayao.dev</a> — play all 22 machine-verified example games, one per 2D indie genre.</li>
+      <li><a href="https://hayao.dev/">hayao.dev</a> — play all 26 machine-verified example games — one per 2D indie genre, plus physics and netplay showcases.</li>
     </ul>
   </div>
 </section>
