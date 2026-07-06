@@ -152,6 +152,28 @@ console.assert(report.ok && report.divergedAt === -1);</code></pre>
 </section>
 
 <section class="row">
+  <div class="lab">design</div>
+  <div>
+    <h2>From a one-line intent to a designed game</h2>
+    <p>LLMs code games far better than they design them. The <strong>Design Codex</strong>
+    is the generative half of the toolkit: where the verification docs prove a game isn't
+    broken, the Codex helps you decide <em>what to build</em>. It turns a high-level intent —
+    <em>&ldquo;an RTS with faction asymmetry and impressive battles&rdquo;</em> — into a
+    concrete design: anchor to a proven game, compose the modular systems it needs, then
+    bend it into something new.</p>
+    <p>The method is <strong>compose, then twist</strong> — <code>X but Y</code>.
+    <span class="cm">Unrailed = Overcooked but on a train you build ahead of yourself;
+    Fertile Crescent = Age of Empires but bronze-age, with hunger as the signature
+    mechanic.</span> 98 cross-linked modules across six shelves — process, anchors,
+    genres, systems, worldbuilding, and patterns — each linking back to the verification
+    playbook so a design always names its proofs.</p>
+    <p>Read the <a href="https://github.com/hellojanpacan/hayao-js/tree/main/design">Design Codex</a>
+    or its <a href="https://github.com/hellojanpacan/hayao-js/blob/main/design/INDEX.md">searchable index</a>.
+    It ships inside the package (<code>npm i hayao</code>), so an agent gets it alongside the engine.</p>
+  </div>
+</section>
+
+<section class="row">
   <div class="lab">layers</div>
   <div>
     <h2>Kernel and observers</h2>
@@ -182,6 +204,8 @@ console.assert(report.ok && report.divergedAt === -1);</code></pre>
       <li><a href="https://github.com/hellojanpacan/hayao-js/blob/main/docs/CONVENTIONS.md">Conventions</a> — how games are structured; definition of done.</li>
       <li><a href="https://github.com/hellojanpacan/hayao-js/blob/main/docs/VERIFICATION.md">Verification</a> — how to prove a game correct.</li>
       <li><a href="https://github.com/hellojanpacan/hayao-js/blob/main/docs/ENGINE.md">Why a custom engine</a> — and when <em>not</em> to use one.</li>
+      <li><a href="https://github.com/hellojanpacan/hayao-js/blob/main/docs/FUN.md">Game-design playbook</a> — the mechanical truth of each genre, and how to prove it fun.</li>
+      <li><a href="https://github.com/hellojanpacan/hayao-js/tree/main/design">Design Codex</a> — the generative design library: reference-game DNA, composable systems, and the &ldquo;X but Y&rdquo; twist.</li>
       <li><a href="https://hayao.dev/">hayao.dev</a> — play all 26 machine-verified example games — one per 2D indie genre, plus physics and netplay showcases.</li>
     </ul>
   </div>
