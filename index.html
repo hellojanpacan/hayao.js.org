@@ -3,225 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hayao.js — a deterministic, AI-first 2D game engine</title>
-<meta name="description" content="Developer documentation for hayao: a deterministic, headless-native JavaScript/TypeScript game engine with a Godot-style scene tree and a built-in verification harness. npm install hayao.">
+<title>hayao docs have moved — hayao.dev/docs</title>
+<meta name="description" content="Hayao's developer documentation now lives at hayao.dev/docs — rendered straight from the monorepo.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://hayao.dev/docs/">
+<meta http-equiv="refresh" content="0; url=https://hayao.dev/docs/">
+<script>location.replace("https://hayao.dev/docs/");</script>
 <style>
-  :root{
-    /* Regalia — the house palette (hayao.dev/style) */
-    --washi:#ffffff; --washi-2:#f4f6fb; --sumi:#29335c; --sumi-soft:#5a6072;
-    --stone:#8b90a6; --ai:#29335c; --ai-2:#e59500; --shu:#e59500; --line:#e7e8ee;
-    --mincho:"Overpass",system-ui,-apple-system,"Segoe UI",sans-serif;
-    --body:"Overpass",system-ui,-apple-system,"Segoe UI",sans-serif;
-    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
-  }
-  @media (prefers-color-scheme:dark){:root{
-    --washi:#141a30; --washi-2:#1d2542; --sumi:#eef1f9; --sumi-soft:#b3bbd4;
-    --stone:#727b9c; --ai:#eef1f9; --ai-2:#e59500; --shu:#e59500; --line:#303a63;
-  }}
-  *{box-sizing:border-box}
-  html,body{margin:0;background:var(--washi);color:var(--sumi);font-family:var(--body);
-    line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-  .wrap{max-width:900px;margin:0 auto;padding:0 40px}
-  .lab{font-variant:small-caps;font-size:14px;letter-spacing:.14em;color:var(--stone)}
-  a{color:var(--ai);text-decoration:none;border-bottom:1px solid var(--line)}
-  a:hover{border-bottom-color:var(--ai)}
-  header{padding:84px 0 48px}
-  h1{font-family:var(--mincho);font-weight:700;font-size:44px;margin:0 0 10px;line-height:1.2}
-  .tagline{font-size:19px;color:var(--sumi-soft);max-width:62ch;margin:0 0 22px}
-  nav a{margin-right:22px;font-size:16px}
-  .row{display:grid;grid-template-columns:124px 1fr;gap:36px;padding:52px 0;border-top:1px solid var(--line)}
-  .row > .lab{padding-top:8px}
-  .row h2{font-family:var(--mincho);font-weight:600;font-size:26px;margin:0 0 16px;line-height:1.32}
-  .row p{margin:0 0 16px;font-size:17px;color:#332f27;max-width:62ch}
-  .row p:last-child{margin-bottom:0}
-  pre{background:var(--washi-2);border:1px solid var(--line);border-radius:4px;
-    padding:18px 20px;overflow-x:auto;font-family:var(--mono);font-size:14px;line-height:1.65;margin:0 0 16px}
-  code{font-family:var(--mono);font-size:.92em;background:var(--washi-2);padding:1px 5px;border-radius:3px}
-  pre code{background:none;padding:0}
-  .cm{color:var(--stone)}
-  table{border-collapse:collapse;width:100%;font-size:15.5px;margin:0 0 16px}
-  th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
-  th{font-variant:small-caps;letter-spacing:.08em;color:var(--stone);font-weight:600}
-  td code{white-space:nowrap}
-  ul{margin:0 0 16px;padding-left:22px;font-size:17px;color:#332f27}
-  li{margin-bottom:8px}
-  footer{padding:56px 0 72px;border-top:1px solid var(--line);color:var(--stone);font-size:15px}
-  @media (max-width:700px){
-    .wrap{padding:0 22px}
-    .row{grid-template-columns:1fr;gap:10px;padding:40px 0}
-    h1{font-size:34px}
-  }
+  :root{--paper:#ffffff;--ink:#29335c;--soft:#5a6072;--orange:#e59500;--line:#e7e8ee}
+  @media (prefers-color-scheme:dark){:root{--paper:#141a30;--ink:#eef1f9;--soft:#b3bbd4;--line:#303a63}}
+  html,body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
+  main{max-width:560px;margin:22vh auto 0;padding:0 32px;text-align:center}
+  h1{font-size:1.6rem;letter-spacing:-.01em}
+  p{color:var(--soft)}
+  a{color:var(--orange);font-weight:600;text-decoration:none;border-bottom:2px solid var(--line)}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-<header>
-  <div class="lab" style="display:flex;align-items:center;gap:8px">
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--shu)" d="m21.8382 11.1263 -0.2292 2.4353c-0.3777 4.0126 -0.5665 6.0189 -1.7491 7.2286C18.6773 22 16.9048 22 13.3599 22h-2.7198c-3.54493 0 -5.31739 0 -6.50001 -1.2098 -1.18261 -1.2097 -1.37144 -3.216 -1.74909 -7.2286l-0.22919 -2.4353c-0.18001 -1.9126 -0.27001 -2.86891 0.05718 -3.26423 0.17699 -0.21384 0.41767 -0.34487 0.675 -0.36747 0.47569 -0.04178 1.07309 0.6383 2.26788 1.99847 0.6179 0.70343 0.92685 1.05513 1.2715 1.10963 0.19097 0.0301 0.38555 -0.0009 0.56189 -0.0896 0.31825 -0.1602 0.53044 -0.59498 0.95481 -1.46458l2.23683 -4.58366C10.9888 2.82162 11.3898 2 12 2c0.6102 0 1.0112 0.82162 1.8131 2.46485l2.2368 4.58366c0.4244 0.86961 0.6366 1.30439 0.9548 1.46459 0.1764 0.0887 0.371 0.1197 0.5619 0.0896 0.3447 -0.0545 0.6536 -0.4062 1.2715 -1.10963 1.1948 -1.36017 1.7922 -2.04025 2.2679 -1.99847 0.2573 0.0226 0.498 0.15363 0.675 0.36747 0.3272 0.39532 0.2372 1.35163 0.0572 3.26423Z"/><path fill="var(--sumi)" d="M8.25 18c0 -0.4142 0.33579 -0.75 0.75 -0.75h6c0.4142 0 0.75 0.3358 0.75 0.75s-0.3358 0.75 -0.75 0.75H9c-0.41421 0 -0.75 -0.3358 -0.75 -0.75Z"/></svg>
-    <span>hayao.js</span>
-  </div>
-  <h1>A deterministic, AI-first 2D game engine</h1>
-  <p class="tagline">A headless-native simulation kernel for JavaScript/TypeScript with a
-  Godot-style scene tree, pluggable renderers (SVG / Canvas / headless), and a built-in
-  verification harness — so a game can be authored, tested, and <em>proven correct</em>
-  entirely in Node, without ever opening a browser.</p>
-  <nav>
-    <a href="https://github.com/hellojanpacan/hayao-js">GitHub</a>
-    <a href="https://www.npmjs.com/package/hayao">npm</a>
-    <a href="https://hayao.dev/">hayao.dev — play the examples</a>
-  </nav>
-</header>
-
-<section class="row">
-  <div class="lab">install</div>
-  <div>
-    <h2>Getting started</h2>
-<pre><code>npm install hayao</code></pre>
-    <p>MIT-licensed, TypeScript-first. Everything is one package behind a single barrel —
-    the whole public surface is greppable in one
-    <a href="https://github.com/hellojanpacan/hayao-js/blob/main/docs/API.md">API digest</a>.</p>
-  </div>
-</section>
-
-<section class="row">
-  <div class="lab">the idea</div>
-  <div>
-    <h2>The game is a pure function of its inputs</h2>
-<pre><code>state₀ ──step(inputs₀)──▶ state₁ ──step(inputs₁)──▶ state₂ ──▶ …</code></pre>
-    <p>Rendering, audio, and the browser are <strong>observer plugins</strong>: they watch
-    that function and paint what it produces, but can never change its result. All
-    randomness flows through a seeded <code>world.rng</code>; the fixed-tick clock is
-    injected; iteration order is stable. Hold that invariant and the hard problems
-    collapse:</p>
-    <ul>
-      <li><em>Does my game work?</em> — <code>world.step()</code> runs in Node. Assert on state.</li>
-      <li><em>Is this level winnable?</em> — <code>step()</code> is a pure transition, so a solver proves it by search.</li>
-      <li><em>Did my refactor change behavior?</em> — replay recorded inputs, compare <code>world.hash()</code>.</li>
-      <li><em>Undo, replay, time-travel?</em> — <code>world.snapshot()</code> / <code>restore()</code>, or replay the input log. Free.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="row">
-  <div class="lab">quickstart</div>
-  <div>
-    <h2>Define a game, step it headlessly</h2>
-    <p>A game is a data definition: dimensions, an input map, and a <code>build()</code>
-    that constructs the initial scene tree. <code>createWorld()</code> turns it into a live
-    deterministic world — used identically by the browser driver, the headless runner,
-    and every test.</p>
-<pre><code>import { defineGame, createWorld, Node, Sprite, Text } from 'hayao';
-
-const game = defineGame({
-  title: 'my-game',
-  seed: 7,
-  inputMap: { left: ['ArrowLeft'], right: ['ArrowRight'] },
-  build(world) {
-    const root = new Node({ name: 'root' });
-    <span class="cm">// …add Sprite, Text, Timer, Camera2D, behaviors…</span>
-    return root;
-  },
-});
-
-const world = createWorld(game);  <span class="cm">// no browser needed</span>
-world.step(['right']);            <span class="cm">// one fixed tick: pure, deterministic</span>
-world.probe();                    <span class="cm">// structured game state for assertions</span>
-world.hash();                     <span class="cm">// canonical state hash — replay-stable</span></code></pre>
-    <p>In the browser the same definition runs under <code>runBrowser()</code> with an SVG
-    or Canvas renderer; in CI it runs under <code>runHeadless()</code>. The
-    <a href="https://github.com/hellojanpacan/hayao-js/tree/main/examples/sokoban">Sokoban
-    example</a> is the reference for every convention.</p>
-  </div>
-</section>
-
-<section class="row">
-  <div class="lab">prove it</div>
-  <div>
-    <h2>Verification is part of the engine</h2>
-    <p>Every example game in the repo ships a verify suite: solver-proven puzzles,
-    bot-beaten levels, golden replay hashes. The same tools are exported for your games:</p>
-<pre><code>import { solve, createWorld, checkDeterministic } from 'hayao';
-
-<span class="cm">// Machine-prove a level is winnable (search over the pure transition)</span>
-const r = solve(myPuzzle, { level: 0, maxDepth: 80 });
-console.assert(r.solvable);
-
-<span class="cm">// Run the same input log twice, compare every step's hash</span>
-const report = checkDeterministic(() => createWorld(game), inputLog);
-console.assert(report.ok && report.divergedAt === -1);</code></pre>
-    <p>See <a href="https://github.com/hellojanpacan/hayao-js/blob/main/docs/VERIFICATION.md">docs/VERIFICATION.md</a>
-    for the full harness: probes, replay, snapshot stability, and filmstrip rendering for
-    judging looks from a headless SVG.</p>
-  </div>
-</section>
-
-<section class="row">
-  <div class="lab">design</div>
-  <div>
-    <h2>From a one-line intent to a designed game</h2>
-    <p>LLMs code games far better than they design them. The <strong>Design Codex</strong>
-    is the generative half of the toolkit: where the verification docs prove a game isn't
-    broken, the Codex helps you decide <em>what to build</em>. It turns a high-level intent —
-    <em>&ldquo;an RTS with faction asymmetry and impressive battles&rdquo;</em> — into a
-    concrete design: anchor to a proven game, compose the modular systems it needs, then
-    bend it into something new.</p>
-    <p>The method is <strong>compose, then twist</strong> — <code>X but Y</code>.
-    <span class="cm">Unrailed = Overcooked but on a train you build ahead of yourself;
-    Fertile Crescent = Age of Empires but bronze-age, with hunger as the signature
-    mechanic.</span> A cross-linked library spanning anchors, genres, systems, mechanics,
-    worldbuilding, and patterns — each module linking back to the verification
-    playbook so a design always names its proofs.</p>
-    <p>Read the <a href="https://github.com/hellojanpacan/hayao-js/tree/main/design">Design Codex</a>
-    or its <a href="https://github.com/hellojanpacan/hayao-js/blob/main/design/INDEX.md">searchable index</a>.
-    It ships inside the package (<code>npm i hayao</code>), so an agent gets it alongside the engine.</p>
-  </div>
-</section>
-
-<section class="row">
-  <div class="lab">layers</div>
-  <div>
-    <h2>Kernel and observers</h2>
-    <table>
-      <tr><th>layer</th><th>modules</th><th>role</th></tr>
-      <tr><td><code>core/</code></td><td>Rng · Clock · EventBus · World · state hash</td><td><strong>the kernel</strong> (headless, pure)</td></tr>
-      <tr><td><code>scene/</code></td><td>Node, Node2D, Sprite, Text, Camera2D, Timer, AnimationPlayer</td><td><strong>the state</strong></td></tr>
-      <tr><td><code>input/</code></td><td>action map · per-step sampling · record / replay</td><td>deterministic</td></tr>
-      <tr><td><code>physics/</code> <code>procgen/</code> <code>logic/</code> <code>net/</code> <code>persist/</code></td><td>rigid-body + kinematic AABB · seeded generators · FSM / graph search · lockstep + rollback netplay · save/load</td><td>deterministic</td></tr>
-      <tr><td><code>verify/</code></td><td>probes · replay · assertDeterministic · solver</td><td>the AI-first harness</td></tr>
-      <tr><td><code>render/</code></td><td>display list → SVG | Canvas2D | Headless renderer</td><td>observer</td></tr>
-      <tr><td><code>ui/</code> <code>audio/</code> <code>app/</code></td><td>DOM overlays · Web Audio bus · runBrowser / runHeadless</td><td>observer shell</td></tr>
-    </table>
-    <p><code>core + scene + input + physics + procgen + logic + net + persist</code> run in Node and are deterministic;
-    <code>render + audio + ui + app</code> are the browser-only observer shell. The engine
-    borrows Godot's authoring model — nodes, signals, scenes, input actions, tweens — but
-    keeps every part text, typed, greppable, and headlessly verifiable.</p>
-  </div>
-</section>
-
-<section class="row">
-  <div class="lab">docs</div>
-  <div>
-    <h2>Documentation &amp; examples</h2>
-    <ul>
-      <li><a href="https://github.com/hellojanpacan/hayao-js/blob/main/docs/ARCHITECTURE.md">Architecture</a> — the authoritative design and the determinism contract.</li>
-      <li><a href="https://github.com/hellojanpacan/hayao-js/blob/main/docs/API.md">API digest</a> — every export from the package, auto-generated.</li>
-      <li><a href="https://github.com/hellojanpacan/hayao-js/blob/main/docs/CONVENTIONS.md">Conventions</a> — how games are structured; definition of done.</li>
-      <li><a href="https://github.com/hellojanpacan/hayao-js/blob/main/docs/VERIFICATION.md">Verification</a> — how to prove a game correct.</li>
-      <li><a href="https://github.com/hellojanpacan/hayao-js/blob/main/docs/ENGINE.md">Why a custom engine</a> — and when <em>not</em> to use one.</li>
-      <li><a href="https://github.com/hellojanpacan/hayao-js/blob/main/design/FUN.md">Game-design playbook</a> — the mechanical truth of each genre, and how to prove it fun.</li>
-      <li><a href="https://github.com/hellojanpacan/hayao-js/tree/main/design">Design Codex</a> — the generative design library: reference-game DNA, composable systems, and the &ldquo;X but Y&rdquo; twist.</li>
-      <li><a href="https://hayao.dev/">hayao.dev</a> — play the full gallery of machine-verified example games — one per 2D indie genre, plus physics and netplay showcases.</li>
-    </ul>
-  </div>
-</section>
-
-<footer>
-  <a href="https://github.com/hellojanpacan/hayao-js">hellojanpacan/hayao-js</a> ·
-  <a href="https://www.npmjs.com/package/hayao">hayao on npm</a> ·
-  MIT © Jan Pacan
-</footer>
-
-</div>
+<main>
+  <h1>The docs moved home.</h1>
+  <p>Hayao's manual now renders straight from the monorepo at
+     <a href="https://hayao.dev/docs/">hayao.dev/docs</a> — you're being taken there now.</p>
+</main>
 </body>
 </html>
