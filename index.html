@@ -5,17 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hayao.js — a deterministic, AI-first 2D game engine</title>
 <meta name="description" content="Developer documentation for hayao: a deterministic, headless-native JavaScript/TypeScript game engine with a Godot-style scene tree and a built-in verification harness. npm install hayao.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --washi:#f1ebdd; --washi-2:#f8f3e9; --sumi:#242019; --sumi-soft:#4f473b;
-    --stone:#6f6555; --ai:#2b4257; --ai-2:#5a7994; --shu:#b5442d; --line:#ddd3bf;
-    --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
-    --body:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+    /* Regalia — the house palette (hayao.dev/style) */
+    --washi:#ffffff; --washi-2:#f4f6fb; --sumi:#29335c; --sumi-soft:#5a6072;
+    --stone:#8b90a6; --ai:#29335c; --ai-2:#e59500; --shu:#e59500; --line:#e7e8ee;
+    --mincho:"Overpass",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --body:"Overpass",system-ui,-apple-system,"Segoe UI",sans-serif;
     --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   }
+  @media (prefers-color-scheme:dark){:root{
+    --washi:#141a30; --washi-2:#1d2542; --sumi:#eef1f9; --sumi-soft:#b3bbd4;
+    --stone:#727b9c; --ai:#eef1f9; --ai-2:#e59500; --shu:#e59500; --line:#303a63;
+  }}
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--washi);color:var(--sumi);font-family:var(--body);
     line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -55,7 +57,10 @@
 <div class="wrap">
 
 <header>
-  <div class="lab">hayao.js</div>
+  <div class="lab" style="display:flex;align-items:center;gap:8px">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--shu)" d="m21.8382 11.1263 -0.2292 2.4353c-0.3777 4.0126 -0.5665 6.0189 -1.7491 7.2286C18.6773 22 16.9048 22 13.3599 22h-2.7198c-3.54493 0 -5.31739 0 -6.50001 -1.2098 -1.18261 -1.2097 -1.37144 -3.216 -1.74909 -7.2286l-0.22919 -2.4353c-0.18001 -1.9126 -0.27001 -2.86891 0.05718 -3.26423 0.17699 -0.21384 0.41767 -0.34487 0.675 -0.36747 0.47569 -0.04178 1.07309 0.6383 2.26788 1.99847 0.6179 0.70343 0.92685 1.05513 1.2715 1.10963 0.19097 0.0301 0.38555 -0.0009 0.56189 -0.0896 0.31825 -0.1602 0.53044 -0.59498 0.95481 -1.46458l2.23683 -4.58366C10.9888 2.82162 11.3898 2 12 2c0.6102 0 1.0112 0.82162 1.8131 2.46485l2.2368 4.58366c0.4244 0.86961 0.6366 1.30439 0.9548 1.46459 0.1764 0.0887 0.371 0.1197 0.5619 0.0896 0.3447 -0.0545 0.6536 -0.4062 1.2715 -1.10963 1.1948 -1.36017 1.7922 -2.04025 2.2679 -1.99847 0.2573 0.0226 0.498 0.15363 0.675 0.36747 0.3272 0.39532 0.2372 1.35163 0.0572 3.26423Z"/><path fill="var(--sumi)" d="M8.25 18c0 -0.4142 0.33579 -0.75 0.75 -0.75h6c0.4142 0 0.75 0.3358 0.75 0.75s-0.3358 0.75 -0.75 0.75H9c-0.41421 0 -0.75 -0.3358 -0.75 -0.75Z"/></svg>
+    <span>hayao.js</span>
+  </div>
   <h1>A deterministic, AI-first 2D game engine</h1>
   <p class="tagline">A headless-native simulation kernel for JavaScript/TypeScript with a
   Godot-style scene tree, pluggable renderers (SVG / Canvas / headless), and a built-in
